@@ -13,10 +13,10 @@ if ($conn->connect_error) {
 }
 
 // Get form data
-$name    = $_POST['name'];
-$email   = $_POST['email'];
-$phone   = $_POST['phone'];
-$message = $_POST['message'];
+$name    = trim($_POST['name']);
+$email   = filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL);
+$phone   = trim($_POST['phone']);
+$message = trim($_POST['message']);
 
 // Prepare SQL statement
 $sql = "INSERT INTO contact (name, email, phone, message) VALUES (?, ?, ?, ?)";

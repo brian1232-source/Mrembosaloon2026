@@ -17,16 +17,18 @@ $user = $_POST['username'];
 $email = $_POST['email'];
 $pass = password_hash($_POST['password'], PASSWORD_DEFAULT); // Secure password
 
-// Insert into database
-$sql = "INSERT INTO users (username, email, password) VALUES ('$user', '$email', '$pass')";
+// Use prepared statements to prevent SQL Injection
+$stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+$stmt->bind_param("sss", $user, $email, $pass);
 
-if ($conn->query($sql) === TRUE) {
-  // Redirect to login page
-  header("Location: login.html");
-  exit();
+if ($stmt->execute()) {
+    // Redirect to login page
+    header("Location: login.html");
+    exit();
 } else {
-  echo "Error: " . $sql . "<br>" . $conn->error;
+    echo "Error: " . $stmt->error;
 }
 
+$stmt->close();
 $conn->close();
 ?>

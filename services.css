@@ -164,7 +164,7 @@ body {
       text-transform: uppercase;
     }
 
-    /* notch/triangle */n
+    /* notch/triangle */
     .service-notes .panel .header-strip::after {
       content: '';
       width: 18px;
