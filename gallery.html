@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+   
+
+</head>
+<style>
+   body {
+      margin: 0;
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* Navigation Bar */
+    nav {
+      background-color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-section img {
+      height: 50px;
+      width: auto;
+    }
+    .chat-button {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background-color: #e07a5f;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+      a{
+      text-decoration: none;
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: black;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: black;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #e07a5f;
+    }
+    
+.gallery-section {
+  background-color: #fdfdfd;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  font-size: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+  background: #000;
+  color: #fff;
+  padding: 50px 20px;
+}
+
+
+
+.gallery-image h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #000;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.image-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.image-grid img:hover {
+  transform: scale(1.05);
+}
+.contact-section {
+  background-color: #fdfdfd;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.contact-section h3 {
+  font-size: 2.5rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+  background: #000;
+  color: #fff;
+  padding: 50px 20px;
+  
+}
+footer {
+  background-color: #111;
+  color: #fff;
+  padding: 40px 20px;
+}
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 220px;
+  margin-bottom: 30px;
+}
+
+.footer-column h3 {
+  color:  #e07a5f;
+  margin-bottom: 10px;
+}
+
+.brand {
+  color: #e07a5f;
+  margin-bottom: 10px;
+   font-family: 'Playfair Display', serif;
+}
+
+.tagline {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #e07a5f;
+}
+
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  margin-top: 30px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+
+
+</style>
+<body>
+    
+    <nav>
+    <div class="logo-section">
+      <a href="index.html"><img src="images/u.png" alt="Mrembo Logo" /> </a>
+      <a href="index.html"> <div class="logo-text">Mrembo Saloon</div></a>
+     
+    </div>
+
+    <input type="checkbox" id="menu-toggle" hidden>
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+    
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    
+  </nav>
+   <section class="gallery-section">
+  <h2> Our Gallery</h2>
+  </section>
+   
+<section class="gallery-image">
+  <h2>Mrembo Saloon Interior</h2>
+  <div class="image-grid">
+    <img src="images/saloon.png" alt="Waiting Area" />
+    <img src="images/mrembo.jpg" alt="Hair Washing Station" />
+    <img src="images/staircase.jpg" alt="Staircase Design" />
+    <img src="images/make up.png" alt="Gym Equipment" />
+    <img src="images/bay.png" alt="Hair Styling Area" />
+    <img src="images/mrembo.jpg" alt="Makeup Room" />
+    <img src="images/saloon.png" alt="Waiting Area" />
+    <img src="images/staircase.jpg" alt="Hair Washing Station" />
+  </div>
+</section>
+<section class="gallery-image">
+  <h2>Massage Room</h2>
+  <div class="image-grid">
+    <img src="images/massage room.jpg" alt="Waiting Area" />
+    <img src="images/mtu.jpg" alt="Hair Washing Station" />
+    <img src="images/bitmap.png" alt="Staircase Design" />
+     
+
+   
+  </div>
+</section>
+<section class="gallery-image">
+  <h2>Hair Braiding room</h2>
+  <div class="image-grid">
+    <img src="images/nywele.png" alt="Waiting Area" />
+    <img src="images/new.png" alt="Hair Washing Station" />
+    <img src="images/style.jpg" alt="Staircase Design" />
+      
+    
+   
+  </div>
+</section>
+<section class="contact-section">
+  <a href="contact.html">
+    <h3>Contact</h3>
+  </a>
+</section>
+<!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Beauty Parlor Info -->
+      <div class="footer-column">
+        <h2 class="brand">Mrembo Saloon</h2>
+        <p class="tagline">Glow up with fresh cuts, clean skin & nails that slay — quick, pro, and totally you.</p>
+       
+      </div>
+        
+        
+      <!-- Working Hours -->
+      <div class="footer-column">
+        <h3>Working Hours</h3>
+        <p>We welcome you every day:</p>
+        <ul>
+          <li>Mon–Fri: 08:00 - 22:00</li>
+          <li>Saturday: 08:00 - 20:00</li>
+          <li>Sunday: 08:00 - 20:00</li>
+        </ul>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-column">
+        <h3>quick links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        
+        </ul>
+      </div>
+
+      <!-- Contact -->
+<div class="footer-column">
+  <h3>Contact</h3>
+  <ul>
+    <li><a href="tel:+254712345678">Call: +254 712 345 678</a></li>
+    <li><a href="https://wa.me/254712345678">WhatsApp: Chat Now</a></li>
+    <li><a href="mailto:info@mrembosaloon.com">Email: info@mrembosaloon.com</a></li>
+    <li><a href="#">Location: Kitui Town, Kenya</a></li>
+  </ul>
+</div>
+
+      
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <span>© CREATED BY BN GRAPHICS</span>
+      <span>ALL RIGHTS RESERVED</span>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+</body>
+</html>

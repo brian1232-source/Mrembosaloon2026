@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>servics</title>
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="services.css">
+</head>
+
+<body>
+     <nav>
+    <div class="logo-section">
+      <a href="index.html"><img src="images/u.png" alt="Mrembo Logo" /> </a>
+      <a href="index.html"> <div class="logo-text">Mrembo Saloon</div></a>
+     
+    </div>
+    
+    <input type="checkbox" id="menu-toggle" hidden>
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <!-- Services banner (full-bleed) -->
+<section id="services-banner" class="services-banner">
+  <div class="services-inner">
+    <h2>Our Services</h2>
+  </div>
+</section>
+
+<!-- Services grid on white background -->
+<section class="services-grid-section">
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="images/p.jpg" alt="Braiding">
+      <h3>Hair Services</h3>
+      <p>Your hair is an expression of who you are. Let us help you make a statement.</p>
+      <a href="#hair" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/nail.jpg" alt="Nail Care">
+
+      <h3>Nails & Nail Care</h3>
+      <p>Nail care with a touch of glamour, because every detail matters.</p>
+      <a href="#nails" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/mass.jpg" alt="Massage">
+      <h3>Massage</h3>
+      <p>“This isn’t just a massage—it’s a full-body apology for how hard you’ve been working.”</p>
+      <a href="#massage" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/makeup.jpg" alt="Makeup Services">
+      <h3>Makeup Services</h3>
+      <p>Transforming beauty into art, one brushstroke at a time.</p>
+      <a href="#makeup" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/wax.jpg" alt="Waxing">
+      <h3>Waxing</h3>
+      <p>Precision meets sophistication for the modern gent.</p>
+      <a href="#grooming" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/fa.jpg" alt="Facial Treatments">
+      <h3>Facial Treatments</h3>
+      <p>Rejuvenate your skin and spirit with our signature facials.</p>
+      <a href="#facial" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/ba.jpg" alt="Clean Cuts">
+      <h3>Barbershop services</h3>
+      <p>Sharp, stylish, and refined – our cuts speak volumes.</p>
+      <a href="#cleancuts" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/bo.jpg" alt="Body Scrub">
+      <h3> Body Scrub</h3>
+      <p>Celebrating the beauty of every curl, coil, and wave.</p>
+      <a href="#texture" class="read-more">Read More +</a>
+    </div>
+    <div class="service-card">
+      <img src="images/to.jpg" alt="Child Haircuts">
+      <h3>Tattooing.</h3>
+      <p>Crafting adorable, age-appropriate styles for your little ones.</p>
+      <a href="#kids" class="read-more">Read More +</a>
+    </div>
+  </div>
+  <!-- Chat Button -->
+<div class="chat-wrapper">
+  <a href="https://wa.me/254745665267?text=Hi%20Mrembo%20saloon%20%F0%9F%91%8B%2C%20I%20want%20to%20book%20an%20appointment.%20My%20name%20is%20%5BYour%20Name%5D%20and%20I%27d%20like%20to%20book%20for%20%5Bservice%5D.%20Available%20slots%3F" target="_blank" class="chat-circle">
+    💬
+  </a >
+  <div class="chat-label">Chat with us</div>
+</div>
+</section>
+
+<!-- Shared service notes panel (populated by JS) -->
+<div class="service-notes" id="serviceNotes" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="false" aria-labelledby="serviceNotesTitle">
+    <div class="header-strip">
+      <div class="read-tab"><span class="tab-icon">—</span><span class="tab-text">Read More</span></div>
+      <button class="close" id="notesClose" aria-label="Close">×</button>
+    </div>
+    <div class="content">
+      <h3 id="serviceNotesTitle">Service Details</h3>
+      <div id="serviceNotesBody" tabindex="-1">Select a service to read more about what we offer, duration and add-ons.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function attachServiceNotes() {
+    const notes = {
+      'Hair Services': '<p>At At Mrembo Saloon, we believe your hair is more than style—it’s identity, confidence, and culture. Whether youre going sleek, braided, natural, or bold, our stylists are here to bring your vision to life with skill and care.</p><ul><li>Weaving</li><li>Relaxing </li><li>Braiding</li><li>Treatments</li><li>Dreadlocks</li><li>Hair coloring</li><li>Natural Hair styles Plaiting</li><li>Artificals locs</li></ul>',
+      'Nails & Nail Care': '<p>At Mrembo, nail care is more than just polish. It’s about showing your style and feeling good. We take care of your nails with skill and love, so they look fresh and beautiful.We offer:</p>',
+      'Massage': '<p>Relaxing and therapeutic massage options. Sessions range 30–90 mins depending on the package.</p>',
+      'Makeup Services': '<p>Bridal and event makeup services using high-quality products. Trials available on request.</p>',
+      'Waxing': '<p>Full and partial waxing services with high hygiene standards. Consultation recommended for sensitive skin.</p>',
+      'Facial Treatments': '<p>Cleansing, exfoliation and nourishing facials tailored to your skin type. Packages available.</p>',
+      'Barbershop services': '<p>Precision cuts, fades, shaves and beard grooming for men and boys.</p>',
+      'Body Scrub': '<p>Exfoliating body scrubs to leave your skin smooth and refreshed.</p>',
+      'Tattooing.': '<p>Professional temporary and semi-permanent tattooing services with hygienic process.</p><ul><li>Temporary Tattoos</li><li>Semi-Permanent Tattoos</li><li>Custom Designs</li><li>Hygienic Process</li></ul>',
+    };
+
+    function showNotes(title) {
+      const root = document.getElementById('serviceNotes');
+      const h = document.getElementById('serviceNotesTitle');
+      const b = document.getElementById('serviceNotesBody');
+      h.textContent = title.toUpperCase();
+      b.innerHTML = notes[title] || '<p>Details coming soon.</p>';
+      root.classList.add('show');
+      root.setAttribute('aria-hidden', 'false');
+      // focus body for accessibility
+      setTimeout(() => { try { b.focus(); } catch (e) {} }, 120);
+      // scroll into view a bit (optional)
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function hideNotes() {
+      const root = document.getElementById('serviceNotes');
+      root.classList.remove('show');
+      root.setAttribute('aria-hidden', 'true');
+    }
+
+    // attach to each read-more link inside services-grid
+    document.addEventListener('click', function (e) {
+      const a = e.target.closest && e.target.closest('.services-grid .read-more');
+      if (!a) return;
+      e.preventDefault();
+      const card = a.closest('.service-card');
+      const title = card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Service Details';
+      showNotes(title);
+    });
+
+    // close button
+    document.getElementById('notesClose').addEventListener('click', hideNotes);
+    // escape key
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideNotes(); });
+  })();
+</script>
+ <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Beauty Parlor Info -->
+      <div class="footer-column">
+        <h2 class="brand">Mrembo Saloon</h2>
+        <p class="tagline">Glow up with fresh cuts, clean skin & nails that slay — quick, pro, and totally you.</p>
+       
+      </div>
+        
+        
+      <!-- Working Hours -->
+      <div class="footer-column">
+        <h3>Working Hours</h3>
+        <p>We welcome you every day:</p>
+        <ul>
+          <li>Mon–Fri: 08:00 - 22:00</li>
+          <li>Saturday: 08:00 - 20:00</li>
+          <li>Sunday: 08:00 - 20:00</li>
+        </ul>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-column">
+        <h3>quick links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        
+        </ul>
+      </div>
+
+      <!-- Contact -->
+<div class="footer-column">
+  <h3>Contact</h3>
+  <ul>
+    <li><a href="tel:+254712345678">Call: +254 712 345 678</a></li>
+    <li><a href="https://wa.me/254712345678">WhatsApp: Chat Now</a></li>
+    <li><a href="mailto:info@mrembosaloon.com">Email: info@mrembosaloon.com</a></li>
+    <li><a href="#">Location: Kitui Town, Kenya</a></li>
+  </ul>
+</div>
+
+      
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <span>© CREATED BY BN GRAPHICS</span>
+      <span>ALL RIGHTS RESERVED</span>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>

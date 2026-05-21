@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Mrembo Saloon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="contact.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fdfdfd;
+        }
+        .appointment-section {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .appointment-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+        .appointment-section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #e07a5f;
+            margin: 10px auto 0;
+        }
+        .appointment-section p {
+            margin-bottom: 40px;
+            color: #555;
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        .appointment-form {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 700px;
+            box-sizing: border-box;
+            border-top: 5px solid #e07a5f;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #eee;
+            background-color: #fff;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s ease;
+            color: #333;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #e07a5f;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(224, 122, 95, 0.1);
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        button.btn-submit {
+            width: 100%;
+            padding: 16px;
+            background-color: #e07a5f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+        button.btn-submit:hover {
+            background-color: #c45d42;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(224, 122, 95, 0.3);
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .appointment-section {
+                padding: 40px 15px;
+            }
+            .appointment-form {
+                padding: 25px;
+            }
+            .appointment-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo-section">
+            <a href="index.html"><img src="images/u.png" alt="Mrembo Logo" /> </a>
+            <a href="index.html"> <div class="logo-text">Mrembo Saloon</div></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="appointment-section">
+        <h2>Book Appointment</h2>
+        <p>Schedule your session with us. We look forward to serving you.</p>
+        
+        <div class="appointment-form">
+            <form action="process_appointment.php" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your Phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" class="form-control" required>
+                        <option value="" disabled selected>Select Service</option>
+                        <option value="Hair Services">Hair Services</option>
+                        <option value="Nails">Nails & Nail Care</option>
+                        <option value="Massage">Massage</option>
+                        <option value="Makeup">Makeup Services</option>
+                        <option value="Waxing">Waxing</option>
+                        <option value="Facial">Facial Treatments</option>
+                        <option value="Barbershop">Barbershop Services</option>
+                        <option value="Body Scrub">Body Scrub</option>
+                        <option value="Tattooing">Tattooing</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" name="time" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Notes (Optional)</label>
+                    <textarea id="message" name="message" class="form-control" rows="3" placeholder="Any special requests?"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Book Now</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h2 class="brand">Mrembo Saloon</h2>
+                <p class="tagline">Glow up with fresh cuts, clean skin & nails that slay — quick, pro, and totally you.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Working Hours</h3>
+                <p>We welcome you every day:</p>
+                <ul>
+                    <li>Mon–Fri: 08:00 - 22:00</li>
+                    <li>Saturday: 08:00 - 20:00</li>
+                    <li>Sunday: 08:00 - 20:00</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>quick links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="contact.html">Contacts</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="tel:+254712345678">Call: +254 712 345 678</a></li>
+                    <li><a href="https://wa.me/254712345678">WhatsApp: Chat Now</a></li>
+                    <li><a href="mailto:info@mrembosaloon.com">Email: info@mrembosaloon.com</a></li>
+                    <li><a href="#">Location: Kitui Town, Kenya</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© CREATED BY BN GRAPHICS</span>
+            <span>ALL RIGHTS RESERVED</span>
+        </div>
+    </footer>
+</body>
+</html>

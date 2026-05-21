@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pricing</title>
+     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="price.css">
+</head>
+
+<body>
+     <nav>
+    <div class="logo-section">
+      <a href="index.html"><img src="images/u.png" alt="Mrembo Logo" /> </a>
+      <a href="index.html"> <div class="logo-text">Mrembo Saloon</div></a>
+     
+    </div>
+    
+    <input type="checkbox" id="menu-toggle" hidden>
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+ <section class="pricing-section">
+  <h2>Our Pricelist</h2>
+  <p class="swipe-note">SWIPE TO VIEW ALL PRICELISTS</p>
+
+  <div class="price-slider">
+    <button class="slider-arrow left" aria-label="Previous prices" onclick="prevBox()">‹</button>
+    <div class="price-box active">
+      <h3>Body Scrub Price List</h3>
+      <ul>
+        <li>Salt Scrub – <span class="price">Ksh 4,000</span></li>
+        <li>Coffee Scrub – <span class="price">Ksh 4,000</span></li>
+        <li>Coconut Scrub – <span class="price">Ksh 4,000</span></li>
+        <li>Lavender Scrub – <span class="price">Ksh 5,000</span></li>
+        <li>Korean Scrub – <span class="price">Ksh 7,000</span></li>
+      </ul>
+    </div>
+
+    <div class="price-box">
+      <h3>Haircut Price List</h3>
+      <ul>
+        <li>Clean Cut – <span class="price">Ksh 500</span></li>
+        <li>Fade – <span class="price">Ksh 700</span></li>
+        <li>Kids Cut – <span class="price">Ksh 400</span></li>
+        <li>Beard Trim – <span class="price">Ksh 300</span></li>
+      </ul>
+    </div>
+
+    <div class="price-box">
+      <h3>Nail Care Price List</h3>
+      <ul>
+        <li>Manicure – <span class="price">Ksh 1,000</span></li>
+        <li>Pedicure – <span class="price">Ksh 1,200</span></li>
+        <li>Gel Polish – <span class="price">Ksh 1,500</span></li>
+        <li>Full Set – <span class="price">Ksh 2,000</span></li>
+      </ul>
+    </div>
+    <button class="slider-arrow right" aria-label="Next prices" onclick="nextBox()">›</button>
+  </div>
+
+  <div class="slider-controls">
+    <button onclick="showBox(0)">1</button>
+    <button onclick="showBox(1)">2</button>
+    <button onclick="showBox(2)">3</button>
+  </div>
+</section>
+<section class="offers-section">
+  <h2>🔥 Discounts & Offers</h2>
+  <div class="offers-grid">
+    <div class="offer-card hidden">
+      <h3>🎉 First-Time Clients</h3>
+      <p>Get <strong>20% OFF</strong> your first visit. Let us pamper you!</p>
+    </div>
+    <div class="offer-card hidden">
+      <h3>💅 Nail Combo Deal</h3>
+      <p>Book a manicure + pedicure and save <strong>Ksh 300</strong>.</p>
+    </div>
+    <a href="refer.html" class="offer-card-link">
+  <div class="offer-card hidden">
+    <h3>👯 Refer a Friend</h3>
+    <p>You both get <strong>Ksh 200 OFF</strong> your next appointment. Win-win!</p>
+  </div>
+</a>
+
+    <div class="offer-card hidden">
+      <h3>📅 Midweek Glow-Up</h3>
+      <p>Enjoy <strong>15% OFF</strong> every Wednesday. Because why wait for the weekend?</p>
+    </div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const animatedCards = document.querySelectorAll(".offer-card");
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          entry.target.classList.remove("hidden");
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    animatedCards.forEach(card => {
+      observer.observe(card);
+    });
+  });
+</script>
+
+  
+</section>
+ <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-container">
+      
+      <!-- Beauty Parlor Info -->
+      <div class="footer-column">
+        <h2 class="brand">Mrembo Saloon</h2>
+        <p class="tagline">Glow up with fresh cuts, clean skin & nails that slay — quick, pro, and totally you.</p>
+       
+      </div>
+        
+        
+      <!-- Working Hours -->
+      <div class="footer-column">
+        <h3>Working Hours</h3>
+        <p>We welcome you every day:</p>
+        <ul>
+          <li>Mon–Fri: 08:00 - 22:00</li>
+          <li>Saturday: 08:00 - 20:00</li>
+          <li>Sunday: 08:00 - 20:00</li>
+        </ul>
+      </div>
+
+      <!-- Navigation -->
+      <div class="footer-column">
+        <h3>quick links</h3>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="contact.html">Contacts</a></li>
+        
+        </ul>
+      </div>
+
+      <!-- Contact -->
+<div class="footer-column">
+  <h3>Contact</h3>
+  <ul>
+    <li><a href="tel:+254712345678">Call: +254 712 345 678</a></li>
+    <li><a href="https://wa.me/254712345678">WhatsApp: Chat Now</a></li>
+    <li><a href="mailto:info@mrembosaloon.com">Email: info@mrembosaloon.com</a></li>
+    <li><a href="#">Location: Kitui Town, Kenya</a></li>
+  </ul>
+</div>
+
+      
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <span>© CREATED BY BN GRAPHICS</span>
+      <span>ALL RIGHTS RESERVED</span>
+    </div>
+  </footer>
+
+
+</body>
+<script>
+  document.addEventListener('DOMContentLoaded', function initPriceSlider() {
+    try {
+      const boxes = Array.from(document.querySelectorAll('.price-box'));
+      const slider = document.querySelector('.price-slider');
+      let current = boxes.findIndex(b => b.classList.contains('active'));
+      if (current === -1) current = 0;
+      let timer = null;
+
+      function showBox(index) {
+        if (!boxes.length) return;
+        boxes.forEach((box, i) => box.classList.toggle('active', i === index));
+        current = index;
+      }
+
+      function nextBox() {
+        if (!boxes.length) return;
+        const next = (current + 1) % boxes.length;
+        showBox(next);
+        resetTimer();
+      }
+
+      function prevBox() {
+        if (!boxes.length) return;
+        const prev = (current - 1 + boxes.length) % boxes.length;
+        showBox(prev);
+        resetTimer();
+      }
+
+      function startTimer() {
+        if (timer) clearInterval(timer);
+        if (boxes.length <= 1) return; // nothing to autoplay
+        timer = setInterval(() => {
+          const next = (current + 1) % boxes.length;
+          showBox(next);
+        }, 4000);
+      }
+
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        startTimer();
+      }
+
+      // Expose controls to inline onclick handlers
+      window.showBox = showBox;
+      window.nextBox = nextBox;
+      window.prevBox = prevBox;
+
+      // pause on hover
+      if (slider) {
+        slider.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+        slider.addEventListener('mouseleave', () => resetTimer());
+      }
+
+      // start autoplay if there are multiple boxes
+      startTimer();
+      // debug
+      // console.log('Price slider initialized. boxes:', boxes.length, 'current:', current);
+    } catch (err) {
+      console.error('Price slider init error:', err);
+    }
+  });
+</script>
+
+</html>
