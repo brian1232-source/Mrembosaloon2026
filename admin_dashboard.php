@@ -117,10 +117,10 @@ $appointments_error = $conn->error;
                     <?php while($row = $contacts_result->fetch_assoc()): ?>
                     <tr>
                        
-                        <td><strong><?php echo htmlspecialchars($row['name'] ?? $row['Name'] ?? 'No Name'); ?></strong></td>
-                        <td><?php echo htmlspecialchars($row['email'] ?? $row['Email'] ?? '-'); ?></td>
+                        <td><strong><?php echo htmlspecialchars($row['name'] ?? 'No Name'); ?></strong></td>
+                        <td><?php echo htmlspecialchars($row['email'] ?? '-'); ?></td>
                         
-                        <td><?php echo nl2br(htmlspecialchars($row['message'] ?? $row['Message'] ?? '-')); ?></td>
+                        <td><?php echo nl2br(htmlspecialchars($row['message'] ?? '-')); ?></td>
                     </tr>
                     <?php endwhile; ?>
                 </tbody>

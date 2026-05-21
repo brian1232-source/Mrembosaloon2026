@@ -37,14 +37,22 @@
 
 <!-- Services grid on white background -->
 <section class="services-grid-section">
-  <div class="services-grid">
+  <div class="swipe-indicator">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M15 5l7 7-7 7"/></svg>
+    <span>Swipe to explore our services</span>
+  </div>
+  <div class="services-relative-wrapper">
+    <button class="service-arrow left" onclick="scrollServices(-1)" aria-label="Previous Service">‹</button>
+    <div class="services-grid" id="servicesGrid">
     <div class="service-card">
+      <div class="card-icon">💇‍♀️</div>
       <img src="images/p.jpg" alt="Braiding">
       <h3>Hair Services</h3>
       <p>Your hair is an expression of who you are. Let us help you make a statement.</p>
       <a href="#hair" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">💅</div>
       <img src="images/nail.jpg" alt="Nail Care">
 
       <h3>Nails & Nail Care</h3>
@@ -52,47 +60,56 @@
       <a href="#nails" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">💆‍♀️</div>
       <img src="images/mass.jpg" alt="Massage">
       <h3>Massage</h3>
       <p>“This isn’t just a massage—it’s a full-body apology for how hard you’ve been working.”</p>
       <a href="#massage" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">💄</div>
       <img src="images/makeup.jpg" alt="Makeup Services">
       <h3>Makeup Services</h3>
       <p>Transforming beauty into art, one brushstroke at a time.</p>
       <a href="#makeup" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">🍯</div>
       <img src="images/wax.jpg" alt="Waxing">
       <h3>Waxing</h3>
       <p>Precision meets sophistication for the modern gent.</p>
       <a href="#grooming" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">✨</div>
       <img src="images/fa.jpg" alt="Facial Treatments">
       <h3>Facial Treatments</h3>
       <p>Rejuvenate your skin and spirit with our signature facials.</p>
       <a href="#facial" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">💈</div>
       <img src="images/ba.jpg" alt="Clean Cuts">
       <h3>Barbershop services</h3>
       <p>Sharp, stylish, and refined – our cuts speak volumes.</p>
       <a href="#cleancuts" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">🚿</div>
       <img src="images/bo.jpg" alt="Body Scrub">
       <h3> Body Scrub</h3>
       <p>Celebrating the beauty of every curl, coil, and wave.</p>
       <a href="#texture" class="read-more">Read More +</a>
     </div>
     <div class="service-card">
+      <div class="card-icon">🎨</div>
       <img src="images/to.jpg" alt="Child Haircuts">
       <h3>Tattooing.</h3>
-      <p>Crafting adorable, age-appropriate styles for your little ones.</p>
-      <a href="#kids" class="read-more">Read More +</a>
+      <p>Professional temporary and semi-permanent tattooing services.</p>
+      <a href="#tattooing" class="read-more">Read More +</a>
     </div>
+    </div>
+    <button class="service-arrow right" onclick="scrollServices(1)" aria-label="Next Service">›</button>
   </div>
   <!-- Chat Button -->
 <div class="chat-wrapper">
@@ -166,6 +183,12 @@
     // escape key
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideNotes(); });
   })();
+
+  function scrollServices(direction) {
+    const grid = document.getElementById('servicesGrid');
+    const scrollAmount = 295; // Card width (280) + gap (15)
+    grid.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
 </script>
  <!-- Footer Section -->
   <footer class="footer">

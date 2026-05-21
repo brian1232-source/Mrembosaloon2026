@@ -309,14 +309,39 @@ body {
   border-radius: 8px;
   margin-bottom: 15px;
 }
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  display: none; /* hidden on desktop */
+}
+
+.swipe-indicator {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #e07a5f;
+  font-weight: 600;
+  font-size: 0.95rem;
+  animation: swipeBounce 2s infinite;
+}
+
+@keyframes swipeBounce {
+  0%, 100% { transform: translateX(0); opacity: 0.7; }
+  50% { transform: translateX(10px); opacity: 1; }
+}
+
+.services-relative-wrapper { position: relative; }
+.service-arrow { display: none; }
 
 @media (max-width: 900px) {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .service-card img { height: 220px; }
 }
 @media (max-width: 600px) {
-  .services-grid { grid-template-columns: 1fr; }
-  .service-card img { height: 240px; }
+  /* Layout now handled by the horizontal scroll in the 768px block */
+  .service-card img { height: 200px; }
 }
 .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; }
 
@@ -526,17 +551,52 @@ body {
     padding: 40px 15px;
   }
   .services-grid-section {
-    padding: 30px 15px 60px; /* Adjust section padding */
+    padding: 30px 0 60px; /* Edge-to-edge for better horizontal flow */
+    overflow: hidden;
   }
   .services-grid {
-    grid-template-columns: 1fr; /* Single column for mobile */
-    gap: 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 0 20px 20px; /* Padding inside the scroll area */
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+    -webkit-overflow-scrolling: touch; /* Smooth momentum scroll for iOS */
+  }
+  .services-grid::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+  }
+  .service-arrow {
+    display: flex;
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .service-arrow.left { left: 5px; }
+  .service-arrow.right { right: 5px; }
+  .card-icon {
+    display: block;
   }
   .service-card {
-    padding: 15px;
+    flex: 0 0 280px; /* Fixed width to allow horizontal scrolling */
+    scroll-snap-align: start;
+    padding: 20px;
+    margin-bottom: 0;
   }
   .service-card img {
-    height: 180px; /* Smaller image height for mobile */
+    height: 180px;
   }
   .service-card h3 {
     font-size: 1.3rem; /* Adjust service title size */
